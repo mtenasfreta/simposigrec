@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Simposi Grec — 1r d'ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8860B;
+    --gold-light: #F5E6A3;
+    --gold-pale: #FBF5DC;
+    --terracotta: #C0522A;
+    --terra-light: #F5DDD0;
+    --olive: #6B7C3A;
+    --olive-light: #DDE8C0;
+    --slate: #3D4A5C;
+    --slate-light: #D8E0EC;
+    --ink: #1C1A14;
+    --parchment: #FAF5E8;
+    --parchment-dark: #F0E8CC;
+    --stone: #8A8070;
+    --stone-light: #EAE4D5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Text', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(184,134,11,0.06) 40px,
+      rgba(184,134,11,0.06) 41px
+    );
+  }
+
+  .header-border {
+    width: 120px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.2rem;
+    opacity: 0.7;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+
+  header .subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+
+  .greek-band {
+    font-size: 22px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-top: 0.5rem;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--parchment-dark);
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--stone);
+    text-decoration: none;
+    padding: 0.85rem 1.4rem;
+    border-right: 1px solid var(--parchment);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  nav a:last-child { border-right: none; }
+  nav a:hover { background: var(--gold-light); color: var(--ink); }
+
+  /* ── MAIN ── */
+  main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+  /* ── INTRO ── */
+  .intro-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 640px) { .intro-section { grid-template-columns: 1fr; } }
+
+  .story-box {
+    background: white;
+    border: 1px solid var(--parchment-dark);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px 8px 8px 4px;
+    padding: 1.5rem;
+  }
+
+  .story-box h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .story-box p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .story-box em { font-style: italic; color: var(--terracotta); }
+  .story-box strong { font-weight: 600; }
+
+  .context-box {
+    background: var(--ink);
+    color: var(--gold-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .context-box h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .ctx-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(184,134,11,0.2);
+  }
+
+  .ctx-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .ctx-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .ctx-value { font-size: 15px; line-height: 1.4; color: var(--gold-light); }
+  .ctx-detail { font-size: 13px; color: var(--stone); font-style: italic; }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--parchment-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-heading::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* ── GROUP TABS ── */
+  .groups-section { margin-bottom: 3rem; }
+
+  .group-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .group-tabs { grid-template-columns: 1fr 1fr; }
+  }
+
+  .tab-btn {
+    background: white;
+    border: 1px solid var(--parchment-dark);
+    border-radius: 8px;
+    padding: 0.9rem 0.5rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Crimson Text', serif;
+  }
+
+  .tab-btn:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+  .tab-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--gold-light);
+  }
+
+  .tab-num {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 26px;
+    margin-bottom: 0.4rem;
+  }
+
+  .tab-btn:not(.active) .t1 { background: #FBF0D5; color: #7A5200; }
+  .tab-btn:not(.active) .t2 { background: var(--olive-light); color: #3A4A1A; }
+  .tab-btn:not(.active) .t3 { background: #E8E0F5; color: #4A2A8A; }
+  .tab-btn:not(.active) .t4 { background: var(--terra-light); color: #8A2A0A; }
+  .tab-btn:not(.active) .t5 { background: var(--slate-light); color: #1A2A4A; }
+  .tab-btn.active .tab-num { background: rgba(184,134,11,0.2); color: var(--gold-light); }
+
+  .tab-name {
+    display: block;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .tab-btn.active .tab-name { color: var(--gold-light); }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    background: white;
+    border: 1px solid var(--parchment-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 340px;
+  }
+
+  .detail-inner { display: none; }
+  .detail-inner.visible { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .detail-inner.visible { grid-template-columns: 1fr; } }
+
+  .detail-main {
+    padding: 2rem;
+    border-right: 1px solid var(--parchment-dark);
+  }
+
+  @media (max-width: 640px) {
+    .detail-main { border-right: none; border-bottom: 1px solid var(--parchment-dark); }
+  }
+
+  .detail-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--parchment-dark);
+  }
+
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .info-list li {
+    font-size: 16px;
+    line-height: 1.65;
+    padding-left: 1.4rem;
+    position: relative;
+  }
+
+  .info-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .g1 li::before { color: var(--gold); }
+  .g2 li::before { color: var(--olive); }
+  .g3 li::before { color: #7A4AC0; }
+  .g4 li::before { color: var(--terracotta); }
+  .g5 li::before { color: var(--slate); }
+
+  .info-list em { font-style: italic; font-weight: 600; }
+
+  .detail-side { padding: 2rem; background: var(--parchment); }
+
+  .side-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--stone);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .kw {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .kw-gold   { background: var(--gold-pale); color: #7A5200; border-color: #D4A800; }
+  .kw-olive  { background: var(--olive-light); color: #3A4A1A; border-color: #8AA050; }
+  .kw-purple { background: #EEE8F8; color: #4A2A8A; border-color: #B090D8; }
+  .kw-terra  { background: var(--terra-light); color: #8A2A0A; border-color: #D08060; }
+  .kw-slate  { background: var(--slate-light); color: #1A2A4A; border-color: #8090B8; }
+
+  .question-box {
+    background: var(--ink);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+
+  .question-box p {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--stone);
+    margin-bottom: 0.6rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+
+  .question-box ul { list-style: none; }
+  .question-box li {
+    font-size: 14px;
+    color: var(--gold-light);
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+  .question-box li::before { content: '?'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+  .default-msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 340px;
+    color: var(--stone);
+    font-size: 18px;
+    font-style: italic;
+  }
+
+  /* ── SOURCES ── */
+  .sources-section { margin-bottom: 3rem; }
+
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .source-card {
+    background: white;
+    border: 1px solid var(--parchment-dark);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .source-type {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .source-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .source-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--stone);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--stone);
+    text-align: center;
+    padding: 2rem;
+    font-size: 13px;
+  }
+
+  footer .greek-band { opacity: 0.3; margin-bottom: 0.5rem; }
+
+  /* ── PRINT ── */
+  @media print {
+    nav { display: none; }
+    .detail-inner { display: grid !important; grid-template-columns: 1fr 1fr; }
+    .detail-inner:not(:first-child) { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-border"></div>
+  <p class="eyebrow">Història de Grècia · 1r d'ESO · Activitat en grup</p>
+  <h1>El Simposi Grec</h1>
+  <p class="subtitle">El banquet a l'antiga Atenes</p>
+  <div class="greek-band">⌘ · ✦ · ⌘ · ✦ · ⌘</div>
+</header>
+
+<nav>
+  <a href="#introduccio">Introducció</a>
+  <a href="#grups">Els grups</a>
+  <a href="#fonts">Fonts de recerca</a>
+</nav>
+
+<main>
+
+  <!-- INTRO -->
+  <section id="introduccio" style="margin-bottom:3rem; padding-top:1.5rem;">
+    <h2 class="section-heading">La situació</h2>
+    <div class="intro-section">
+      <div class="story-box">
+        <h2>El repte de l'Ariadna</h2>
+        <p>
+          L'<strong>Euclid</strong>, cosí de l'<strong>Ariadna</strong>, arriba a Atenes per visitar la seva cosina. Amb motiu de la seva arribada, l'Ariadna vol celebrar un <em>banquet</em> a casa seva i convidar-nos-hi.
+          <br><br>
+          Heu de donar-li un cop de mà! Cada grup investigarà una part del banquet i ho presentarà en un <strong>PowerPoint</strong>. Després ho posarem en comú.
+        </p>
+      </div>
+
+      <div class="context-box">
+        <h2>Què era el simposi?</h2>
+        <div class="ctx-item">
+          <span class="ctx-label">Nom grec</span>
+          <span class="ctx-value">Symposion — «beure junts»</span>
+          <span class="ctx-detail">Molt més que un àpat: filosofia, música i celebració</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-label">Qui hi assistia</span>
+          <span class="ctx-value">Homes lliures i ciutadans</span>
+          <span class="ctx-detail">Reclinats sobre divans al voltant de la sala</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-label">El vi</span>
+          <span class="ctx-value">Sempre barrejat amb aigua</span>
+          <span class="ctx-detail">El simposiarca controlava les proporcions</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-label">La sala</span>
+          <span class="ctx-value">L'andró</span>
+          <span class="ctx-detail">La sala dels homes, la més gran i decorada de la casa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPS -->
+  <section id="grups" class="groups-section" style="padding-top:0.5rem;">
+    <h2 class="section-heading">Tasques per grups</h2>
+
+    <div class="group-tabs">
+      <button class="tab-btn" onclick="showGroup(1)">
+        <div class="tab-num t1">1</div>
+        <span class="tab-name">Plats típics</span>
+      </button>
+      <button class="tab-btn" onclick="showGroup(2)">
+        <div class="tab-num t2">2</div>
+        <span class="tab-name">Estança i mobiliari</span>
+      </button>
+      <button class="tab-btn" onclick="showGroup(3)">
+        <div class="tab-num t3">3</div>
+        <span class="tab-name">Vestuari</span>
+      </button>
+      <button class="tab-btn" onclick="showGroup(4)">
+        <div class="tab-num t4">4</div>
+        <span class="tab-name">Diversions</span>
+      </button>
+      <button class="tab-btn" onclick="showGroup(5)">
+        <div class="tab-num t5">5</div>
+        <span class="tab-name">Ofrenes als déus</span>
+      </button>
+    </div>
+
+    <div class="detail-panel">
+
+      <div class="default-msg" id="default-msg">
+        Fes clic a un grup per veure la seva informació de recerca
+      </div>
+
+      <!-- GRUP 1 -->
+      <div class="detail-inner" id="g1">
+        <div class="detail-main g1">
+          <p class="detail-title">Grup 1 — Plats típics de l'època</p>
+          <ul class="info-list">
+            <li>El banquet tenia dues fases: el <em>deipnon</em> (àpat) i el simposi pròpiament dit (begudes i conversa).</li>
+            <li>Aliments bàsics: pa de cevada, olives, formatge de cabra, peix salat, llegums, mel i fruita seca.</li>
+            <li>La carn (ovella, cabra, porc) era cara i reservada a ocasions especials o sacrificis religiosos.</li>
+            <li>El vi era la beguda principal, sempre mesclat amb aigua en proporcions 1:2 o 1:3.</li>
+            <li>Les postres incloïen figues, raïm, pastissos de mel i fruits secs com nous i ametlles.</li>
+            <li>Es menjava reclinat, agafant el menjar amb els dits i usant trossos de pa com a cobert.</li>
+          </ul>
+        </div>
+        <div class="detail-side">
+          <p class="side-title">Paraules clau</p>
+          <div class="keywords">
+            <span class="kw kw-gold">deipnon</span>
+            <span class="kw kw-gold">symposion</span>
+            <span class="kw kw-gold">kylix (copa)</span>
+            <span class="kw kw-gold">krater</span>
+            <span class="kw kw-gold">oinochoe</span>
+            <span class="kw kw-gold">simposiarca</span>
+          </div>
+          <div class="question-box">
+            <p>Preguntes per al PowerPoint</p>
+            <ul>
+              <li>Quin era el menjar més habitual?</li>
+              <li>Com es barrejava el vi?</li>
+              <li>En quina ordre es servien els plats?</li>
+              <li>Quines diferències hi havia amb el que mengem avui?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRUP 2 -->
+      <div class="detail-inner" id="g2">
+        <div class="detail-main g2">
+          <p class="detail-title">Grup 2 — Estança, mobles i decoració</p>
+          <ul class="info-list">
+            <li>La sala del banquet es deia <em>andró</em> («sala dels homes»); era la més gran i ben decorada de la casa.</li>
+            <li>Els convidats es reclinaven sobre divans (<em>klinai</em>) coberts amb mantes i coixins, disposats al voltant de les parets.</li>
+            <li>Davant de cada divan hi havia una tauleta baixa (<em>trapeza</em>) on es posaven els plats i les copes.</li>
+            <li>La il·luminació es feia amb llànties d'oli (<em>lychnoi</em>), que donaven una llum càlida i tènue.</li>
+            <li>El sòl es cobria de pètals de roses i herbes aromàtiques; les parets podien tenir pintures o ceràmiques.</li>
+            <li>Al centre s'hi col·locava el <em>krater</em>, el gran recipient de terrissa on es barrejava el vi amb l'aigua.</li>
+          </ul>
+        </div>
+        <div class="detail-side">
+          <p class="side-title">Paraules clau</p>
+          <div class="keywords">
+            <span class="kw kw-olive">andró</span>
+            <span class="kw kw-olive">kline (divan)</span>
+            <span class="kw kw-olive">trapeza</span>
+            <span class="kw kw-olive">krater</span>
+            <span class="kw kw-olive">lychnos</span>
+            <span class="kw kw-olive">oikos (casa)</span>
+          </div>
+          <div class="question-box">
+            <p>Preguntes per al PowerPoint</p>
+            <ul>
+              <li>Com estava distribuïda la sala?</li>
+              <li>Quina diferència hi havia amb un menjador actual?</li>
+              <li>Quins materials s'usaven per decorar?</li>
+              <li>Com s'il·luminava la sala?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRUP 3 -->
+      <div class="detail-inner" id="g3">
+        <div class="detail-main g3">
+          <p class="detail-title">Grup 3 — Vestuari dels assistents</p>
+          <ul class="info-list">
+            <li>La peça fonamental era el <em>chiton</em>: una túnica de lli o llana fixada amb sivelles als espatlles i als braços.</li>
+            <li>Per sobre es podia dur el <em>himation</em>, un mantell rectangular drapat al cos, símbol de distinció social.</li>
+            <li>Les corones de llorer, murta o hiedra eren freqüents al simposi i tenien significat religiós i festiu.</li>
+            <li>Els servents (<em>douloi</em>) duien roba molt més senzilla, sovint sense mantell i de teixits més pobres.</li>
+            <li>Les <em>hetairai</em> (dones de companyia) podien dur roba de colors vius, joieria i perfums.</li>
+            <li>El calçat habitual eren les sandàlies, que es trèien en entrar a la sala del banquet.</li>
+          </ul>
+        </div>
+        <div class="detail-side">
+          <p class="side-title">Paraules clau</p>
+          <div class="keywords">
+            <span class="kw kw-purple">chiton</span>
+            <span class="kw kw-purple">himation</span>
+            <span class="kw kw-purple">corona de llorer</span>
+            <span class="kw kw-purple">sandàlies</span>
+            <span class="kw kw-purple">hetaira</span>
+            <span class="kw kw-purple">doulos (servent)</span>
+          </div>
+          <div class="question-box">
+            <p>Preguntes per al PowerPoint</p>
+            <ul>
+              <li>Com es distingien els rics dels pobres pel vestit?</li>
+              <li>Quins colors eren habituals?</li>
+              <li>Per què es trèien les sandàlies?</li>
+              <li>Quin paper tenien els perfums i ungüents?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRUP 4 -->
+      <div class="detail-inner" id="g4">
+        <div class="detail-main g4">
+          <p class="detail-title">Grup 4 — Diversions de la festa</p>
+          <ul class="info-list">
+            <li>La música era essencial: l'instrument principal era l'<em>aulos</em> (doble flauta de canya), tocat sovint per dones.</li>
+            <li>La <em>lira</em> i la <em>cítara</em> acompanyaven cants i recitació de poesia d'Homer o Hesíode.</li>
+            <li>El <em>kottabos</em> era un joc popular: es llençaven les restes de vi d'una copa per enfonsar un objecte a l'aigua.</li>
+            <li>La dansa era realitzada per professionals, sovint d'origen estranger, que actuaven durant el sopar.</li>
+            <li>Els comensals recitaven poemes per torns; eren populars els <em>skolia</em>, cançons de taula improvisades.</li>
+            <li>En alguns simposis es feien grans debats filosòfics, com els que Plató descriu en el seu diàleg <em>El Banquet</em>.</li>
+          </ul>
+        </div>
+        <div class="detail-side">
+          <p class="side-title">Paraules clau</p>
+          <div class="keywords">
+            <span class="kw kw-terra">aulos</span>
+            <span class="kw kw-terra">lira</span>
+            <span class="kw kw-terra">cítara</span>
+            <span class="kw kw-terra">kottabos</span>
+            <span class="kw kw-terra">skolia</span>
+            <span class="kw kw-terra">El Banquet (Plató)</span>
+          </div>
+          <div class="question-box">
+            <p>Preguntes per al PowerPoint</p>
+            <ul>
+              <li>Qui tocava la música al simposi?</li>
+              <li>Quins instruments existien?</li>
+              <li>Com es jugava al kottabos?</li>
+              <li>Quin paper tenia la poesia?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRUP 5 -->
+      <div class="detail-inner" id="g5">
+        <div class="detail-main g5">
+          <p class="detail-title">Grup 5 — Ofrenes a les divinitats</p>
+          <ul class="info-list">
+            <li>El simposi s'obria amb una <em>libació</em>: s'abocava una mica de vi pur al terra en honor als déus.</li>
+            <li>Les tres libacions rituals s'oferien a Zeus Olímpic, als herois i a Zeus Salvador (<em>Soter</em>).</li>
+            <li>Es cantaven himnes als déus (<em>peans</em>) en col·lectiu al principi de la festa.</li>
+            <li>Dionís, déu del vi i la festa, era especialment venerat; els simposis eren una forma de celebrar-lo.</li>
+            <li>S'encenien encens i s'oferien garlandes florals als déus com a ofrenes no sagnants.</li>
+            <li>Alguns banquets estaven directament lligats a festivals religiosos com les <em>Dionisíes</em> o les <em>Antestèries</em>.</li>
+          </ul>
+        </div>
+        <div class="detail-side">
+          <p class="side-title">Paraules clau</p>
+          <div class="keywords">
+            <span class="kw kw-slate">libació</span>
+            <span class="kw kw-slate">Dionís</span>
+            <span class="kw kw-slate">pean (himne)</span>
+            <span class="kw kw-slate">Zeus Soter</span>
+            <span class="kw kw-slate">Dionisíes</span>
+            <span class="kw kw-slate">Antestèries</span>
+          </div>
+          <div class="question-box">
+            <p>Preguntes per al PowerPoint</p>
+            <ul>
+              <li>Per a quins déus es feien les ofrenes?</li>
+              <li>Quina diferència hi ha entre una libació i un sacrifici?</li>
+              <li>Quin paper tenia Dionís?</li>
+              <li>Quins festivals religiosos estaven lligats als banquets?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FONTS -->
+  <section id="fonts" class="sources-section" style="padding-top:0.5rem;">
+    <h2 class="section-heading">Fonts de recerca recomanades</h2>
+    <div class="sources-grid">
+      <div class="source-card">
+        <p class="source-type" style="color:var(--gold);">Text literari</p>
+        <h3>El Banquet — Plató</h3>
+        <p>Diàleg filosòfic que descriu un simposi real a Atenes. Conté descripcions detallades dels rituals i costums.</p>
+      </div>
+      <div class="source-card">
+        <p class="source-type" style="color:var(--olive);">Arqueologia</p>
+        <h3>Ceràmica de figures roges</h3>
+        <p>Les àmfores i copes àtiques (segles V-IV aC) representen escenes de simposi amb gran detall.</p>
+      </div>
+      <div class="source-card">
+        <p class="source-type" style="color:var(--terracotta);">Museus propers</p>
+        <h3>MAC Barcelona i MNAT Tarragona</h3>
+        <p>Conserven peces gregues i d'influència grega que es poden consultar presencialment o en línia.</p>
+      </div>
+      <div class="source-card">
+        <p class="source-type" style="color:var(--slate);">Enciclopèdies</p>
+        <h3>Wikipedia i Viquipèdia</h3>
+        <p>Els articles sobre «simposi» i «Grècia antiga» en català o castellà són un bon punt de partida per a 1r d'ESO.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="greek-band">⌘ · ✦ · ⌘ · ✦ · ⌘</div>
+  <p>Material didàctic per a 1r d'ESO · Història i Geografia · Catalunya</p>
+</footer>
+
+<script>
+  function showGroup(n) {
+    document.getElementById('default-msg').style.display = 'none';
+    ['g1','g2','g3','g4','g5'].forEach(function(id) {
+      document.getElementById(id).classList.remove('visible');
+    });
+    document.getElementById('g' + n).classList.add('visible');
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn, i) {
+      btn.classList.toggle('active', i === n - 1);
+    });
+
+    document.getElementById('grups').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+</body>
+</html>
